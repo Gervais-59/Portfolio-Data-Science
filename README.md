@@ -16,10 +16,25 @@ Aujourd'hui, je combine la rigueur mathématique issue de la recherche avec une 
 
 - Le NLP (Natural Language Processing) et l'IA Générative (RAG)
 
+- Le MLOps & l'industrialisation de modèles (API, conteneurisation, déploiement cloud)
+
 Vous trouverez ci-dessous une sélection de mes projets récents. N'hésitez pas à me contacter si vous souhaitez échanger sur ces réalisations ou sur d'éventuelles opportunités de collaboration
 
 
 ## 🚀 Projets Réalisés
+
+### 📊 Prédiction de Churn Client — Pipeline MLOps de bout en bout
+Projet complet de mise en production d'un modèle de Machine Learning, du preprocessing jusqu'au déploiement cloud. L'objectif : prédire le départ (churn) de clients télécom pour permettre des actions de rétention ciblées, sur le dataset **Telco Customer Churn** (~7 000 clients).
+
+Ce projet illustre un **cycle MLOps complet**, au-delà du simple notebook :
+* **Modélisation rigoureuse** : gestion du déséquilibre par SMOTE + undersampling (appliqué uniquement sur le train), comparaison de 3 modèles (Logistic Regression, Random Forest, XGBoost), sélection automatique du meilleur selon le F1-score.
+* **Tracking d'expériences** avec MLflow : paramètres, métriques, artefacts et courbes ROC versionnés à chaque run.
+* **Interprétabilité (SHAP)** : identification des facteurs de churn (ancienneté, type de contrat, écart entre facture actuelle et charge moyenne historique) avec lecture métier.
+* **Industrialisation** : API de serving FastAPI, logging des prédictions en PostgreSQL avec endpoints de monitoring (détection de *model drift*), le tout orchestré par Docker Compose.
+* **Déploiement cloud** : API conteneurisée déployée sur **Google Cloud Run**, avec une interface **Streamlit** publique pour la démonstration.
+
+🔗 **[Consulter le projet complet sur GitHub](https://github.com/Gervais-59/Churn_client_ia)** — *Démo API (Swagger) et interface Streamlit en ligne.*
+
 
 ### 📈 Prédiction de l'évolution de l'action Apple (AAPL) via Temporal Fusion Transformer (TFT)
 Face au bruit boursier, ce projet démontre comment le modèle TFT surpasse les modèles classiques (comme les LSTM) pour la prévision financière. Le modèle s'appuie sur 4 forces majeures : 
@@ -148,4 +163,3 @@ Un projet portfolio honnête nomme ses limites — et donne le remède pour chac
 **Avertissement d'usage** : cet outil fournit de l'information documentaire et non un conseil juridique. Les textes indexés sont ceux publiés jusqu'à 2022 — vérifier les évolutions récentes avant toute décision. Consulter un professionnel du droit pour toute situation réelle.
 
 ---
-
