@@ -1,27 +1,43 @@
 # Konan Gervais N'GUESSAN
-### Portfolio Data Science & Modélisation Statistique
+### Portfolio Data Scientist & AI Engineer
 
 ## À propos de moi
 Passionné par les mathématiques appliquées, je suis titulaire de deux masters : Probabilités et Statistiques (Côte d'Ivoire) et Modélisation Statistique & Science des Données (Université Claude Bernard Lyon 1, France).
 
 Mon parcours a d'abord pris la forme de la recherche académique. J'ai entamé une thèse portant sur la stabilisation d'équations différentielles stochastiques rétrogrades fortement couplées appliquées à l'optimisation de portefeuilles. Après presque deux années de recherche fructueuses, la disparition tragique de mon directeur de thèse a malheureusement interrompu ce projet.
 
-Face à cette épreuve, j'ai fait le choix de la résilience en pivotant vers un domaine qui m'a toujours fasciné : la Data Science.
+Face à cette épreuve, j'ai fait le choix de la résilience en pivotant vers un domaine qui m'a toujours fasciné : la Data Science, puis l'ingénierie de l'IA.
 
-Aujourd'hui, je combine la rigueur mathématique issue de la recherche avec une maîtrise technique avancée de l'Intelligence Artificielle. Mon expertise couvre :
+Aujourd'hui, je combine la rigueur mathématique issue de la recherche avec la conception de systèmes d'IA qui tournent en production. Lors de mon stage chez EODD Ingénieurs Conseils, j'ai développé et déployé sur Google Cloud un outil de vision par ordinateur pour l'audit énergétique de bâtiments. Je suis aujourd'hui Teacher AI Assistant chez Jedha, où j'accompagne des apprenants sur les LLM, le RAG et les agents IA.
+
+Mon expertise couvre :
 
 - Le Machine Learning classique & l'analyse statistique
 
-- La Vision par Ordinateur(Computer Vision)
+- La Vision par Ordinateur (Computer Vision)
 
-- Le NLP (Natural Language Processing) et l'IA Générative (RAG)
+- Le NLP et l'IA Générative : RAG, agents IA, orchestration avec LangGraph
 
-- Le MLOps & l'industrialisation de modèles (API, conteneurisation, déploiement cloud)
+- Le MLOps & l'industrialisation : API, conteneurisation, déploiement cloud, tâches planifiées
 
-Vous trouverez ci-dessous une sélection de mes projets récents. N'hésitez pas à me contacter si vous souhaitez échanger sur ces réalisations ou sur d'éventuelles opportunités de collaboration
+- L'évaluation des systèmes à base de LLM : protocoles d'annotation, métriques, calibration
+
+Vous trouverez ci-dessous une sélection de mes projets récents. N'hésitez pas à me contacter si vous souhaitez échanger sur ces réalisations ou sur d'éventuelles opportunités de collaboration.
 
 
 ## 🚀 Projets Réalisés
+
+### 🤖 Agent IA de veille concurrentielle — LangGraph, en production
+Un agent qui suit chaque jour l'actualité de sept entreprises de l'IA (OpenAI, Anthropic, Mistral AI, Google DeepMind, Meta AI, Hugging Face, Cohere), qualifie chaque information et m'envoie chaque matin un e-mail avec les actualités importantes et des propositions de posts LinkedIn.
+
+Le projet associe deux approches, chacune là où elle est la plus pertinente :
+* **Un workflow pour la partie prévisible** : collecte de flux RSS, rattachement de chaque article à une entreprise, filtre de fraîcheur, dédoublonnage exact puis **sémantique par embeddings**, exclusion des articles déjà analysés. Tout est piloté par une configuration en base (Supabase) : changer de secteur revient à changer des lignes, pas du code.
+* **Un agent pour la partie qui demande du jugement** : pour chaque article, un agent LLM choisit lui-même ses outils (consulter l'historique de l'entreprise, lire l'article complet, enregistrer son analyse) puis attribue un type d'événement, un score d'importance et un résumé. Il repère ainsi les articles où l'entreprise n'est que citée, ce qu'une recherche par mots-clés ne peut pas voir.
+* **Une évaluation face au jugement humain**, sur 23 articles annotés à la main : **77 %** de types corrects, **0,6 point** d'écart moyen sur le score (échelle de 1 à 5), et **88 %** des simples mentions correctement repérées. Le seuil de la dédup sémantique a été calibré sur les données réelles.
+* **Une mise en production** : code découpé en modules testables (25 tests unitaires sans réseau), exécution quotidienne automatique avec **GitHub Actions**, digest envoyé par e-mail.
+
+🔗 **[Consulter le projet complet sur GitHub](LIEN_DU_DEPOT)** *(Inclut le schéma du graphe, la base de données et les résultats d'évaluation).*
+
 
 ### 📊 Prédiction de Churn Client — Pipeline MLOps de bout en bout
 Projet complet de mise en production d'un modèle de Machine Learning, du preprocessing jusqu'au déploiement cloud. L'objectif : prédire le départ (churn) de clients télécom pour permettre des actions de rétention ciblées, sur le dataset **Telco Customer Churn** (~7 000 clients).
@@ -55,29 +71,24 @@ Ce dépôt regroupe deux projets d'analyse de données multivariées, démontran
 🔗 **[Consulter le projet complet sur GitHub](https://github.com/Gervais-59/ACP_python)** *(Inclut les scripts R/Python et le rapport d'étude).*
 
 
-
-# ⚖️ Assistant juridique RAG — Droit du travail ivoirien
+### ⚖️ Assistant juridique RAG — Droit du travail ivoirien
 
 > Un assistant documentaire qui répond à des questions en langage naturel sur le droit du travail ivoirien, avec citations d'articles vérifiables et abstention explicite hors du corpus.
 
 **Corpus indexé** : Code du travail (loi n°2015-532), 27 décrets d'application, 3 arrêtés, 1 ordonnance, 2 lois annexées (traite des enfants, délais), Convention collective interprofessionnelle du 19 juillet 1977 — soit **516 pages, 1 093 articles** structurés en chunks citables.
 
----
+🔗 **[Consulter le projet complet sur GitHub](https://github.com/Gervais-59/RAG_Jurisprudence)**
 
-**[Consulter le projet complet sur GitHub](https://github.com/Gervais-59/RAG_Jurisprudence)**
----
-
-## 🎯 Le problème
+#### 🎯 Le problème
 
 Le droit ivoirien est numériquement peu doté : textes dispersés, jurisprudence difficile d'accès, aucun dataset propre, aucun modèle spécialisé. Un simple LLM généraliste, questionné sur ce droit, hallucine des règles empruntées au droit français ou invente des chiffres. Pour un domaine où la citation exacte fait la valeur du produit, c'est rédhibitoire.
 
-## 💡 La solution
+#### 💡 La solution
 
 Un système **RAG** (Retrieval-Augmented Generation) qui sépare la connaissance (dans le corpus contrôlé) du rédacteur (LLM). Chaque question déclenche : (1) une recherche des passages pertinents, (2) leur transmission au LLM avec des règles strictes, (3) une réponse sourcée article par article — avec obligation de s'abstenir quand la réponse n'est pas dans le corpus.
 
----
 
-## 🏗️ Architecture
+#### 🏗️ Architecture
 
 Chaîne de traitement en 6 étages, chaque composant justifié par un test qui l'a rendu nécessaire :
 
@@ -90,9 +101,8 @@ Chaîne de traitement en 6 étages, chaque composant justifié par un test qui l
 | 5. Retrieval hybride | Question → 8 passages | Fusion RRF + routeur de références exactes |
 | 6. Génération | Passages → réponse sourcée | Llama 3.3 70B via Groq (API OpenAI-compatible) |
 
----
 
-## 📊 Résultats mesurés
+#### 📊 Résultats mesurés
 
 Évaluation sur un jeu de 15 questions annotées à la main (5 couvertes, 5 difficiles, 5 hors-corpus) :
 
@@ -116,15 +126,14 @@ Chaîne de traitement en 6 étages, chaque composant justifié par un test qui l
 
 Enseignement transposable : dans un RAG, le LLM n'est pas interchangeable — un même retrieval donne des réponses de qualité radicalement différente selon le rédacteur. Le compromis coût/qualité/confidentialité est un vrai choix d'architecture.
 
----
 
-## 🔧 Décisions de design (les choix non triviaux et pourquoi)
+#### 🔧 Décisions de design (les choix non triviaux et pourquoi)
 
-### 1. Chunking structurel par article
+##### 1. Chunking structurel par article
 
 **Pourquoi** : le découpage naïf par blocs de N caractères est le défaut des tutoriels. Un texte juridique a une unité naturelle — l'article — qui est à la fois sémantiquement cohérente et directement citable. Résultat : chunks de 250-860 caractères médians selon la section, chacun accompagné de son texte parent (décret d'origine) pour une citation exacte comme *« Art. 2, Décret n°96-195 du 7 mars 1996 »*.
 
-### 2. Recherche hybride (dense + BM25 + routeur)
+##### 2. Recherche hybride (dense + BM25 + routeur)
 
 **Pourquoi trois moteurs** : une batterie de tests a révélé trois familles d'échecs du retrieval dense seul :
 - « Article 14.5 » remontait 14.4, 14.1, 14.2 — les identifiants exacts sont l'angle mort des embeddings.
@@ -133,21 +142,20 @@ Enseignement transposable : dans un RAG, le LLM n'est pas interchangeable — un
 
 **Remèdes** : BM25 pour les termes exacts, routeur avec consultation directe par métadonnées pour les références (« article X.Y »), désambiguïsation sémantique quand plusieurs textes ont un « article 2 » (44 candidats dans le corpus).
 
-### 3. Enrichissement des passages avec leur référence
+##### 3. Enrichissement des passages avec leur référence
 
 Chaque passage indexé est préfixé de sa référence : `« Code du travail, Art. 14.5 — [contenu] »`. La référence devient du texte indexable : BM25 matche « 14.5 » littéralement, le dense gagne le contexte du texte d'appartenance.
 
-### 4. Métadonnées honnêtes contre citations mensongères
+##### 4. Métadonnées honnêtes contre citations mensongères
 
 Le corpus contient des lois annexées après le code (loi 2010-272 sur le travail des enfants, loi 96-670 sur les délais) dont les articles étaient initialement étiquetés « Code du travail ». Correction : reconnaissance de « LOI N° … » comme texte parent, champ `reference` calculé au chunking. Sur un outil juridique, citer le mauvais texte est le péché capital.
 
-### 5. Abstention côté LLM, pas côté similarité
+##### 5. Abstention côté LLM, pas côté similarité
 
 Un seuil sur les scores de similarité aurait rejeté des questions légitimes et accepté la TVA (score plus élevé). L'abstention est donc confiée au LLM, avec une phrase d'abstention exacte imposée par le system prompt. Mesuré : 5/5 sur hors-corpus, pas de faux négatifs sur les questions couvertes.
 
----
 
-## ⚠️ Limites connues et améliorations futures
+#### ⚠️ Limites connues et améliorations futures
 
 Un projet portfolio honnête nomme ses limites — et donne le remède pour chacune :
 
@@ -161,5 +169,3 @@ Un projet portfolio honnête nomme ses limites — et donne le remède pour chac
 **Hors périmètre V1 mais souhaitable** : élargissement à la jurisprudence de la CCJA, aux Actes uniformes OHADA, à la Constitution ivoirienne.
 
 **Avertissement d'usage** : cet outil fournit de l'information documentaire et non un conseil juridique. Les textes indexés sont ceux publiés jusqu'à 2022 — vérifier les évolutions récentes avant toute décision. Consulter un professionnel du droit pour toute situation réelle.
-
----
