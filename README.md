@@ -36,7 +36,19 @@ Le projet associe deux approches, chacune là où elle est la plus pertinente :
 * **Une évaluation face au jugement humain**, sur 23 articles annotés à la main : **77 %** de types corrects, **0,6 point** d'écart moyen sur le score (échelle de 1 à 5), et **88 %** des simples mentions correctement repérées. Le seuil de la dédup sémantique a été calibré sur les données réelles.
 * **Une mise en production** : code découpé en modules testables (25 tests unitaires sans réseau), exécution quotidienne automatique avec **GitHub Actions**, digest envoyé par e-mail.
 
-🔗 **[Consulter le projet complet sur GitHub](LIEN_DU_DEPOT)** *(Inclut le schéma du graphe, la base de données et les résultats d'évaluation).*
+🔗 **[Consulter le projet complet sur GitHub](https://github.com/Gervais-59/gent-veille-concurrentielle)** *(Inclut le schéma du graphe, la base de données et les résultats d'évaluation).*
+
+
+### 🔍 Détecteur d'images générées par IA — Vision Transformer & explicabilité
+Un classifieur qui distingue une photographie réelle d'une image générée par IA (Midjourney, Flux, SD3, DALL·E), et surtout une investigation sur les raisons de ses échecs.
+
+* **Modélisation** : fine-tuning d'un Vision Transformer pré-entraîné (`google/vit-base-patch16`, 86 M de paramètres) sur un corpus de 14 000 images haute résolution, rééquilibré pour éviter un modèle qui répondrait toujours « réel ».
+* **Mesurer la vraie généralisation** : **99,2 %** d'accuracy sur le jeu de test interne, mais **85 %** sur un corpus externe constitué à la main avec des générateurs récents. Toutes les erreurs vont dans le même sens (des images générées classées « réelles »), avec une confiance élevée : ce n'est pas un problème de seuil mais de couverture du corpus.
+* **Diagnostic par explicabilité (Grad-CAM adapté au ViT)** : sur une image de moutons roses classée « réelle » à 99,9 %, le modèle regarde les textures (visage, laine, tissu) et ignore l'anomalie évidente. Il a appris un critère de **qualité photographique**, pas de **plausibilité de la scène**.
+* **Expériences** : passage en résolution 384 (rappel des images générées de 53 % à 79 % hors distribution, tendance non significative au test de McNemar) et analyse spectrale de Fourier, documentée comme piste non concluante plutôt que comme fausse victoire.
+* **Mise en production** : API d'inférence conteneurisée, déployée sur **Google Cloud Run**, modèle publié sur Hugging Face Hub.
+
+🔗 **[Consulter le projet complet sur GitHub](https://github.com/Gervais-59/Projet_detection_fake_images)** — *[Démo en ligne](https://detecteur-ia-377340475077.europe-west1.run.app).*
 
 
 ### 📊 Prédiction de Churn Client — Pipeline MLOps de bout en bout
